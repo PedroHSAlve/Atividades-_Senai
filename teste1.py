@@ -19,3 +19,14 @@ class Circulo:
 c1 = Circulo(15)
 
 c1.exibir()
+
+
+class Produto: 
+    def __init__(self, nome, preço, estoque):
+        self.nome = nome
+        self.preço = preço              #Nenhuma Validação
+        self.estoque = estoque          #Nenhuma Validação
+
+p = Produto("Notebook", 500, 10)
+
+#Valores Inválidos Aceitos
