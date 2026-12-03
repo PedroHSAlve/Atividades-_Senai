@@ -82,3 +82,30 @@ class ProdutoPerecivel(Produto):   # herda o Produto
 
 pp1 = ProdutoPerecivel("Macarrão", 8.50, 80, date(2026, 10, 20))
 pp1.exibir()
+
+class Garantia(Produto):
+    def __init__(self, nome, preço, estoque, garantia):
+        super().  __init__(nome,preço, estoque)
+        self.__garantia = garantia
+
+    def get_garantia(self): 
+        return self.__garantia
+
+    def tempo_garantia(self, meses):
+        if meses >=0:
+            self.__garantia = meses
+        else:
+            print("Não foi feita a garntia do produto !")
+
+    def exibir(self):
+        super().exibir()
+        print(f"A garantia do produto é de {self.__garantia} meses.")
+        if self.__garantia >= 12:
+            prazo = self.__garantia
+            prazo /= 12
+            print(f" A sua garantia do produto é de {prazo} anos.")
+        else:
+            print("Sua garantia do produto não chegará a um ano ou mais.")
+
+pg1 = Garantia("televisão", 150, 20, 24)
+pg1.exibir()
