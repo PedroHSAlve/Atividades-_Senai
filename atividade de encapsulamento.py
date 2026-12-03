@@ -50,3 +50,66 @@ p2 = Produto("Macarrão", 8.50, 80)
 
 p1.exibir()
 p2.exibir()
+
+from datetime import date
+class ProdutoPerecivel(Produto):   # herda o Produto
+
+    def __init__(self, nome, preço, estoque, data_validade):
+        super(). __init__(nome, preço, estoque)
+        self.__validade = data_validade
+
+    def get_validade(self):
+        return self.__validade
+
+    def set_data_validade(self, data):   # valida o tipo
+        if isinstance(data, date):
+            self.__validade = data
+
+        else:
+            print("data_validade deve ser um objeto date(aaaa, mm, dd )")
+
+    def esta_vencido(self):
+        # Retorna True se o produto estiver vencido    
+        return date.today() > self.__validade
+
+    def exibir(self):
+        super().exibir()
+        print(f"validade {self.__validade}")
+        if self.esta_vencido():
+            print("Produto Vencido !")
+        else:
+            print("Produto dentro do prazo !")
+
+pp1 = ProdutoPerecivel("Macarrão", 8.50, 80, date(2026, 10, 20))
+pp1.exibir()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
