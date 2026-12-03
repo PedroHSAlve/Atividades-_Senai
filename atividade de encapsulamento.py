@@ -82,34 +82,3 @@ class ProdutoPerecivel(Produto):   # herda o Produto
 
 pp1 = ProdutoPerecivel("Macarrão", 8.50, 80, date(2026, 10, 20))
 pp1.exibir()
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
