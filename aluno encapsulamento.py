@@ -24,4 +24,13 @@ class Aluno:
         else: 
             print("Nome fora de escopo ! Operação não realizada !")
 
-   
+    def set_idade(self, idade):
+        if isinstance(idade, int) and idade >= 14 and idade <=80:
+            self.__idade = idade
+            print(f"Sua idade é {idade}.")
+            print(f"\nParabéns a sua idade corresponde a idade necessária para o curso. \n")
+        else:
+            print(f"Sua idade é {idade}. ")
+            print(f"\nInfelizmente a sua idade não corresponde aos requisitos do curso. \n")
+
+    
