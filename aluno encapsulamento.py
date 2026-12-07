@@ -27,16 +27,15 @@ class Aluno:
     def set_idade(self, idade):
         if isinstance(idade, int) and idade >= 14 and idade <=80:
             self.__idade = idade
-            print(f"Sua idade é {idade}.")
             print(f"\nParabéns a sua idade corresponde a idade necessária para o curso. \n")
         else:
-            print(f"Sua idade é {idade}. ")
+
             print(f"\nInfelizmente a sua idade não corresponde aos requisitos do curso. \n")
 
     def set_peso(self, peso):
         self.__peso = peso
         if peso >= 0:
-            print(f" O peso deste aluno é de {peso}kg.")
+            print(f" Este aluno corresponde ao peso requirido. ")
         else: 
             print(f"Erro! não tem como um aluno possuir 0 kg. ")
 
