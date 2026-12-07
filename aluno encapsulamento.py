@@ -33,4 +33,25 @@ class Aluno:
             print(f"Sua idade é {idade}. ")
             print(f"\nInfelizmente a sua idade não corresponde aos requisitos do curso. \n")
 
-    
+    def set_peso(self, peso):
+        self.__peso = peso
+        if peso >= 0:
+            print(f" O peso deste aluno é de {peso}kg.")
+        else: 
+            print(f"Erro! não tem como um aluno possuir 0 kg. ")
+
+    def set_mensalidade(self, mensalidade):
+        if self.__mesalidade == mensalidade:
+            if mensalidade == True:
+                print("A mensalidade deste aluno foi paga com sucesso !")
+            else:
+                print("A mensalidade deste aluno ainda não foi paga !")
+
+    def exibir(self):
+        print(f"Aluno: {self.get__nome()}")
+        print(f"Idade: {self.get__idade()}")
+        print(f"O peso do aluno: {self.get__peso()}")
+        print(f"A mensalidade do aluno está: {self.get__mensalidade()}")
+
+a1 = Aluno("pedro", 19, 74, True)
+a2 = Aluno("Carlos", 17, 68, False)   
