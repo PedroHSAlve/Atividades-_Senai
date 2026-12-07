@@ -83,10 +83,11 @@ class ProdutoPerecivel(Produto):   # herda o Produto
 pp1 = ProdutoPerecivel("Macarrão", 8.50, 80, date(2026, 10, 20))
 pp1.exibir()
 
-class Garantia(Produto):
+class ProdutoEletronico(Produto):
     def __init__(self, nome, preço, estoque, garantia):
         super().  __init__(nome,preço, estoque)
-        self.__garantia = garantia
+        self.__garantia = ""
+        self.tempo_garantia(garantia)
 
     def get_garantia(self): 
         return self.__garantia
@@ -107,5 +108,5 @@ class Garantia(Produto):
         else:
             print("Sua garantia do produto não chegará a um ano ou mais.")
 
-pg1 = Garantia("televisão", 150, 20, 24)
+pg1 = ProdutoEletronico("televisão", 150, 20, 24)
 pg1.exibir()
