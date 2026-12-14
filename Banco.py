@@ -9,7 +9,7 @@ class Conta:
     def get_saldo(self): return self.__saldo
 
     def set_titular(self, titular):
-        if isinstance(titular, str) and len(titular) >=5 and len(titular) <=80:
+        if isinstance(titular, str) and len(titular) >=1 and len(titular) <=80:
             self.__titular = titular
 
         else: 
