@@ -75,6 +75,8 @@ class Carro:
             print(f"\n Velocidade: {self.get__velocidade()} km/h")
             print(f"\n Consumo de combustível: {self.get__autonomia()} Km/L")
             print(f"\n Tanque atual: {self.get__tanque():.2f} L")
+c1 = Carro("Chevrolet", "Onix", 10, 12, 30, 50)
+c1.exibir()
 
 class CarroAutomático(Carro):
     def __init__(self, marca, modelo, velocidade, distancia, marcha, tanque):
@@ -112,5 +114,4 @@ class CarroAutomático(Carro):
         print(f"\n Marcha atual: {self.get__marcha()}")
         print(f"\n Tanque atual: {self.get__tanque()} L")
 
-c1 = Carro("Chevrolet", "Onix", 10, 12, 30, 50)
-c1.exibir()
+
