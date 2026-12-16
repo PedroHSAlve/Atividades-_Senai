@@ -1,18 +1,25 @@
 class Carro:
-    def __init__(self, marca, modelo, velocidade, consumo_combustível):
+    def __init__(self, marca, modelo, velocidade, autonomia,  tanque, distancia):
         self.__marca = " "
         self.__modelo = " "
         self.__velocidade = 0
-        self.__consumo_combustível = 0.0
+        self.__autonomia = 0
+        self.__distancia = 0.0
+        self.__tanque = 0.0
         self.set_marca(marca)
         self.set_modelo(modelo)
         self.set_velocidade(velocidade)
-        self.set_consumo_combustível(consumo_combustível)
+        self.set_autonomia(autonomia)
+        self.set_tanque(tanque)
+        self.set_distancia(distancia)
+
 
     def get__marca(self): return self.__marca
     def get__modelo(self): return self.__modelo
     def get__velocidade(self): return self.__velocidade
-    def get__consumo_combustível(self): return self.__consumo_combustível
+    def get__autonomia(self): return self.__autonomia
+    def get__distancia(self): return self.__distancia
+    def get__tanque(self): return self.__tanque
 
     def set_marca(self, marca):
         if isinstance(marca, str) and len(marca) >=1 and len(marca) <100:
@@ -26,28 +33,52 @@ class Carro:
         else: 
             print("\n Nome fora de escopo! tente novamnete !")
 
-    def set_velocidade(self, velocidade, acelerar):
-        self.__velocidade = velocidade
+    def set_velocidade(self,velocidade):
         if velocidade == 0:
             print("\n Este veículo está parado!")
+        else:
+            print("\n O veículo nao pode ter uma velocidade diferente de 0km/h, pois ele está parado !")
+    
+    def set_autonomia(self, autonomia):
+        if autonomia > 0:
+            self.__autonomia = autonomia
+        else:
+            print("\n A autonomia do veículo não pode ser menor que 0km/h !")
 
-        elif velocidade >0:
-            print(f"\n Velocidade atual é de: {self.get__velocidade}")
-            self.__velocidade = acelerar
-            acelerar = velocidade + 10 
-            print(f"\n Velocidade aumentando {acelerar}")
+    def set_tanque(self, tanque):
+        if tanque > 0:
+            self.__tanque = tanque
+        else:
+            print("\n O tanque do veículo não pode ser menor que 0L !")
 
-    def set_consumo_combustível(self, consumo):
-        self.__consumo_combustível = consumo
-        consumo -= self.__velocidade
-        if consumo >= 1:
-            print(f"\n Você possui gasolina no tanque {consumo}L.\n")
+    def set_distancia(self, distancia):
+        if distancia > 0:
+            self.__distancia = distancia
+        else:
+            print("\n A distância percorrida nao pode ser menor que 0!")    
+        self.consumo = self.__distancia / self.get__autonomia()
+        self.__tanque -= self.consumo
+        if self.__tanque >= 1 :
+            print(f"\n Gasolina Consumida: {self.get__tanque():.2f}L.\n")
         else:
             print("\n Seu veículo está sem combustível !\n")
 
+                
+    def acelerar(self, acelerar):
+        if acelerar > 0:        
+            self.__velocidade += acelerar
+            print(f"\n Velocidade atual é de: {self.get__velocidade()}")
+
+    def exibir(self):
+            print(f"\n Marca: {self.get__marca()}")
+            print(f"\n Modelo: {self.get__modelo()}")
+            print(f"\n Velocidade: {self.get__velocidade()} km/h")
+            print(f"\n Consumo de combustível: {self.get__autonomia()} Km/L")
+            print(f"\n Tanque atual: {self.get__tanque():.2f} L")
+
 class CarroAutomático(Carro):
-    def __init__(self, marca, modelo, velocidade, marcha):
-        super().__init__(marca,modelo, velocidade)
+    def __init__(self, marca, modelo, velocidade, distancia, marcha, tanque):
+        super().__init__(marca, modelo, velocidade, distancia, tanque)
         self.__marcha = " "
         self.set_marcha(marcha)
 
@@ -77,7 +108,9 @@ class CarroAutomático(Carro):
         print(f"\n Marca: {self.get__marca()}")
         print(f"\n Modelo: {self.get__modelo()}")
         print(f"\n Velocidade: {self.get__velocidade()} km/h")
-        print(f"\n Consumo de combustível: {self.get__consumo_combustível()} L")
+        print(f"\n Consumo de combustível: {self.get__autonomia()} Km/L")
         print(f"\n Marcha atual: {self.get__marcha()}")
+        print(f"\n Tanque atual: {self.get__tanque()} L")
 
-c1 = Carro("Chevrolet", "Onix", 0, 50)
+c1 = Carro("Chevrolet", "Onix", 10, 12, 30, 50)
+c1.exibir()
