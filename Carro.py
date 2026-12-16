@@ -1,7 +1,7 @@
 class Carro:
     def __init__(self, marca, modelo, velocidade, consumo_combustível):
-        self.__marca = ""
-        self.__modelo = ""
+        self.__marca = " "
+        self.__modelo = " "
         self.__velocidade = 0
         self.__consumo_combustível = 0.0
         self.set_marca(marca)
@@ -17,6 +17,12 @@ class Carro:
     def set_marca(self, marca):
         if isinstance(marca, str) and len(marca) >=1 and len(marca) <100:
             self.__marca = marca
+        else: 
+            print("\n Nome fora de escopo! tente novamnete !")
+
+    def set_modelo(self, modelo):
+        if isinstance(modelo, str) and len(modelo) >=1 and len(modelo) <100:
+            self.__modelo = modelo
         else: 
             print("\n Nome fora de escopo! tente novamnete !")
 
